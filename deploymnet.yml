@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fqdn-deployment
+  labels:
+    app: fqdn
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fqdn
+  template:
+    metadata:
+      labels:
+        app: fqdn
+    spec:
+      containers:
+      - name: fqdn
+        image: nginx:1.14.2
+        ports:
+        - containerPort: 5000
+        resources:
+         limits:
+          cpu: "25m"
+          memory: "25Mi"
